@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NSE Institutional Swing Scanner — 23-Dec-2026</title>
+<style>
+  :root { --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --text: #0f172a; --muted: #64748b; --green: #15803d; --blue: #0369a1; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 18px; background: var(--bg); color: var(--text); }
+  .header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 14px; }
+  h1 { font-size: 20px; margin: 0 0 4px 0; }
+  .sub { font-size: 12.5px; color: var(--muted); }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+  input[type="search"] { padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; min-width: 220px; background: #fff; }
+  .btn { padding: 6px 11px; border: 1px solid var(--border); background: #fff; border-radius: 20px; font-size: 12px; cursor: pointer; font-weight: 500; color: var(--text); }
+  .btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .wrap { overflow-x: auto; background: var(--card); border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 600; white-space: nowrap; color: #334155; font-size: 12px; }
+  tr:hover td { background: #f8fafc; }
+  a.sym { font-weight: 700; color: var(--blue); text-decoration: none; }
+  a.sym:hover { text-decoration: underline; }
+  ul { margin: 0; padding-left: 16px; line-height: 1.45; }
+  li { margin-bottom: 2px; }
+  .badge { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 2px 7px; border-radius: 12px; font-size: 11px; margin: 2px 3px 2px 0; white-space: nowrap; font-weight: 600; }
+  .badge.aplus { background: #dcfce7; color: #166534; }
+  .badge.sq { background: #fef3c7; color: #92400e; }
+  .pos { color: var(--green); font-weight: 600; }
+  .plan { font-size: 12px; line-height: 1.45; white-space: nowrap; }
+  .empty { padding: 32px; text-align: center; color: var(--muted); }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>NSE Institutional Swing Breakout Scanner</h1>
+      <div class="sub">EOD Data: <b>23-Dec-2026</b> &bull; Updated: 24-Dec-2026 12:39 PM IST &bull; Matches: <b id="count">5</b> &bull; Click any symbol to open TradingView</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <input type="search" id="searchBox" placeholder="Filter symbol or signal...">
+    <button class="btn active" data-filter="ALL">All Setups</button>
+    <button class="btn" data-filter="A+">A+ Grade</button>
+    <button class="btn" data-filter="Squeeze">Squeeze</button>
+    <button class="btn" data-filter="Order Block">Order Block</button>
+    <button class="btn" data-filter="High Delivery">Delivery 50%+</button>
+  </div>
+
+  <div class="wrap">
+    <table><thead><tr><th>Symbol</th><th>Signals</th><th>Why (Conditions Met)</th><th>Close</th><th>Chg %</th><th>20d Avg Turn.</th><th>20d %</th><th>3M RS vs Nifty</th><th>Vol vs 20d</th><th>NSE Deliv %</th><th>Next-Day Plan</th></tr></thead><tbody><tr><td><a class='sym' href='https://www.tradingview.com/chart/?symbol=NSE%3ATCPLPACK' target='_blank'>TCPLPACK</a></td><td><span class='badge aplus'>A+</span><span class='badge sq'>Squeeze</span><span class='badge'>Bullish BOS</span><span class='badge'>2.4x Vol</span><span class='badge'>High Delivery</span><span class='badge'>Near 6m High</span></td><td><ul><li>Bullish BOS (internal) on 2026-12-24, level ₹4735.10</li><li>Daily close ₹4848.10 above Bollinger upper (20, 2) ₹4742.40</li><li>NSE Delivery 50.6% &bull; 3M RS vs Nifty: +13.2%</li></ul></td><td>₹4848.10</td><td class='pos'>+6.12%</td><td>₹5.6 Cr</td><td>+11.9%</td><td class='pos'>+13.2%</td><td>2.4x</td><td><b>50.6%</b></td><td class='plan'><b>Buy:</b> &gt; ₹4908.80<br><b>SL:</b> ₹4646.60 (5.3%)</td></tr><tr><td><a class='sym' href='https://www.tradingview.com/chart/?symbol=NSE%3AAJAXENGG' target='_blank'>AJAXENGG</a></td><td><span class='badge'>1.7x Vol</span><span class='badge'>Near 6m High</span></td><td><ul><li>Daily close ₹750.15 above Bollinger upper (20, 2) ₹742.28</li><li>NSE Delivery 37.0% &bull; 3M RS vs Nifty: +23.9%</li></ul></td><td>₹750.15</td><td class='pos'>+4.41%</td><td>₹14.3 Cr</td><td>+25.9%</td><td class='pos'>+23.9%</td><td>1.7x</td><td><b>37.0%</b></td><td class='plan'><b>Buy:</b> &gt; ₹770.00<br><b>SL:</b> ₹736.00 (4.4%)</td></tr><tr><td><a class='sym' href='https://www.tradingview.com/chart/?symbol=NSE%3AASTRAMICRO' target='_blank'>ASTRAMICRO</a></td><td><span class='badge sq'>Squeeze</span><span class='badge'>Bullish BOS</span><span class='badge'>Order Block</span><span class='badge'>1.8x Vol</span><span class='badge'>Near 6m High</span></td><td><ul><li>Bullish BOS (internal) on 2026-12-24, level ₹1829.70</li><li>Bounced from bullish OB (₹1701.20–₹1776.90) on latest bar</li><li>Daily close ₹1884.90 above Bollinger upper (20, 2) ₹1861.93</li><li>NSE Delivery 44.0% &bull; 3M RS vs Nifty: +9.7%</li></ul></td><td>₹1884.90</td><td class='pos'>+1.53%</td><td>₹97.1 Cr</td><td>+16.3%</td><td class='pos'>+9.7%</td><td>1.8x</td><td><b>44.0%</b></td><td class='plan'><b>Buy:</b> &gt; ₹1889.50<br><b>SL:</b> ₹1701.20 (10.0%)</td></tr><tr><td><a class='sym' href='https://www.tradingview.com/chart/?symbol=NSE%3AAEGISVOPAK' target='_blank'>AEGISVOPAK</a></td><td><span class='badge sq'>Squeeze</span><span class='badge'>Order Block</span><span class='badge'>1.8x Vol</span><span class='badge'>Near 6m High</span></td><td><ul><li>Bounced from bullish OB (₹308.00–₹315.50) on latest bar</li><li>NSE Delivery 44.8% &bull; 3M RS vs Nifty: -1.4%</li></ul></td><td>₹322.50</td><td class='pos'>+2.93%</td><td>₹30.1 Cr</td><td>+16.5%</td><td class=''>-1.4%</td><td>1.8x</td><td><b>44.8%</b></td><td class='plan'><b>Buy:</b> &gt; ₹332.85<br><b>SL:</b> ₹308.00 (7.5%)</td></tr><tr><td><a class='sym' href='https://www.tradingview.com/chart/?symbol=NSE%3AJUBLINGREA' target='_blank'>JUBLINGREA</a></td><td><span class='badge sq'>Squeeze</span><span class='badge'>Bullish BOS</span><span class='badge'>16.8x Vol</span></td><td><ul><li>Bullish BOS (internal) on 2026-12-24, level ₹618.00</li><li>Daily close ₹666.00 above Bollinger upper (20, 2) ₹634.39</li><li>NSE Delivery 48.5% &bull; 3M RS vs Nifty: -4.0%</li></ul></td><td>₹666.00</td><td class='pos'>+3.07%</td><td>₹109.8 Cr</td><td>+19.0%</td><td class=''>-4.0%</td><td>16.8x</td><td><b>48.5%</b></td><td class='plan'><b>Buy:</b> &gt; ₹691.85<br><b>SL:</b> ₹620.90 (10.3%)</td></tr></tbody></table>
+  </div>
+
+<script>
+  const searchBox = document.getElementById('searchBox');
+  const buttons = document.querySelectorAll('.btn');
+  let activeTag = 'ALL';
+
+  function applyFilters() {
+    const q = (searchBox.value || '').toLowerCase();
+    const rows = document.querySelectorAll('tbody tr');
+    let visible = 0;
+    rows.forEach(row => {
+      const txt = row.innerText.toLowerCase();
+      const tagOk = activeTag === 'ALL' || txt.includes(activeTag.toLowerCase());
+      const searchOk = !q || txt.includes(q);
+      const show = tagOk && searchOk;
+      row.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    document.getElementById('count').innerText = visible;
+  }
+
+  searchBox.addEventListener('input', applyFilters);
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeTag = btn.dataset.filter;
+      applyFilters();
+    });
+  });
+</script>
+</body>
+</html>
