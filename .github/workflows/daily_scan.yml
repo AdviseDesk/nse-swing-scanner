@@ -1,0 +1,35 @@
+name: Daily NSE Swing Scanner
+
+on:
+  schedule:
+    # Runs Monday-Friday at 13:30 UTC (7:00 PM IST)
+    - cron: '30 13 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-scanner:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Run EOD Institutional Scanner
+        run: python scanner.py
+
+      - name: Commit and publish dashboard
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "NSE Swing Scanner Bot"
+          git add index.html
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update NSE Swing Scan" && git pull --rebase && git push)
